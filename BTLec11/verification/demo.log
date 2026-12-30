@@ -1,0 +1,14 @@
+2026-12-28T17:52:44+07:00 | Windows-11-10.0.26300-SP0 | Python 3.14.3 | BTLec11\Lab11
+python -B -m tools.demo --logs logs
+Lab 11 | Live HTTP demo | Uvicorn PID 23024 | http://127.0.0.1:59970
+GET /api/v1/orders/102 without Bearer -> 401 Unauthorized
+{"code": "invalid_token", "message": "Valid Bearer token required"}
+GET /api/v1/orders/102 -> 200 OK | Payload + HATEOAS _links returned.
+{"_links": {"cancel": {"href": "/api/v1/orders/102/cancel", "method": "POST"}, "collection": {"href": "/api/v1/orders", "method": "GET"}, "pay": {"href": "/api/v1/orders/102/pay", "method": "POST"}, "self": {"href": "/api/v1/orders/102", "method": "GET"}}, "customer": "Minh", "items": [{"quantity": 2, "sku": "BOOK-11", "unit_price_cents": 1250}], "order_id": 102, "status": "PENDING"}
+POST /api/v1/orders/102/pay -> 200 OK | JWT Validated | State Updated to PAID.
+{"_links": {"collection": {"href": "/api/v1/orders", "method": "GET"}, "self": {"href": "/api/v1/orders/102", "method": "GET"}, "ship": {"href": "/api/v1/orders/102/ship", "method": "POST"}}, "customer": "Minh", "items": [{"quantity": 2, "sku": "BOOK-11", "unit_price_cents": 1250}], "order_id": 102, "status": "PAID"}
+DELETE /api/v1/orders/102 -> 409 Conflict | Cannot delete paid order.
+{"code": "order_conflict", "message": "Cannot delete paid order"}
+GET /api/v1/orders/102 after conflict -> 200 PAID
+POST /api/v1/orders -> 201 Created | Location /api/v1/orders/103
+{"_links": {"cancel": {"href": "/api/v1/orders/103/cancel", "method": "POST"}, "collection": {"href": "/api/v1/orders", "method": "GET"}, "pay": {"href": "/api/v1/orders/103/pay", "method": "POST"}, "self": {"href": "/api/v1/orders/103", "method": "GET"}}, "customer": "Minh", "items": [{"quantity": 2, "sku": "BOOK-11", "unit_price_cents": 1250}], "order_id": 103, "status": "PENDING"}

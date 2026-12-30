@@ -1,0 +1,6 @@
+.env
+.venv/
+.lab11/
+__pycache__/
+*.py[cod]
+

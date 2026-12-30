@@ -1,0 +1,66 @@
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -q -r requirements.txt
+.\.venv\Scripts\python.exe -B -m tools.export_contract --check
+OpenAPI 3.0.3 valid and in sync; 5 paths
+.\.venv\Scripts\python.exe -B -m tools.demo --logs run
+Lab 11 | Live HTTP demo | Uvicorn PID 15376 | http://127.0.0.1:57202
+GET /api/v1/orders/102 without Bearer -> 401 Unauthorized
+{"code": "invalid_token", "message": "Valid Bearer token required"}
+GET /api/v1/orders/102 -> 200 OK | Payload + HATEOAS _links returned.
+{"_links": {"cancel": {"href": "/api/v1/orders/102/cancel", "method": "POST"}, "collection": {"href": "/api/v1/orders", "method": "GET"}, "pay": {"href": "/api/v1/orders/102/pay", "method": "POST"}, "self": {"href": "/api/v1/orders/102", "method": "GET"}}, "customer": "Minh", "items": [{"quantity": 2, "sku": "BOOK-11", "unit_price_cents": 1250}], "order_id": 102, "status": "PENDING"}
+POST /api/v1/orders/102/pay -> 200 OK | JWT Validated | State Updated to PAID.
+{"_links": {"collection": {"href": "/api/v1/orders", "method": "GET"}, "self": {"href": "/api/v1/orders/102", "method": "GET"}, "ship": {"href": "/api/v1/orders/102/ship", "method": "POST"}}, "customer": "Minh", "items": [{"quantity": 2, "sku": "BOOK-11", "unit_price_cents": 1250}], "order_id": 102, "status": "PAID"}
+DELETE /api/v1/orders/102 -> 409 Conflict | Cannot delete paid order.
+{"code": "order_conflict", "message": "Cannot delete paid order"}
+GET /api/v1/orders/102 after conflict -> 200 PAID
+POST /api/v1/orders -> 201 Created | Location /api/v1/orders/103
+{"_links": {"cancel": {"href": "/api/v1/orders/103/cancel", "method": "POST"}, "collection": {"href": "/api/v1/orders", "method": "GET"}, "pay": {"href": "/api/v1/orders/103/pay", "method": "POST"}, "self": {"href": "/api/v1/orders/103", "method": "GET"}}, "customer": "Minh", "items": [{"quantity": 2, "sku": "BOOK-11", "unit_price_cents": 1250}], "order_id": 103, "status": "PENDING"}
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests/unit -v
+test_expired_token_is_rejected (test_auth.JwtTests.test_expired_token_is_rejected) ... ok
+test_invalid_issuer_and_audience_are_rejected (test_auth.JwtTests.test_invalid_issuer_and_audience_are_rejected) ... ok
+test_malformed_token_is_rejected (test_auth.JwtTests.test_malformed_token_is_rejected) ... ok
+test_missing_expiration_and_blank_subject_are_rejected (test_auth.JwtTests.test_missing_expiration_and_blank_subject_are_rejected) ... ok
+test_short_secret_rejected (test_auth.JwtTests.test_short_secret_rejected) ... ok
+test_valid_token_passes (test_auth.JwtTests.test_valid_token_passes) ... ok
+test_wrong_signature_is_rejected (test_auth.JwtTests.test_wrong_signature_is_rejected) ... ok
+test_cancel_is_terminal_and_can_be_deleted (test_orders.DomainTests.test_cancel_is_terminal_and_can_be_deleted) ... ok
+test_missing_cannot_transition (test_orders.DomainTests.test_missing_cannot_transition) ... ok
+test_paid_cannot_be_deleted_or_replaced (test_orders.DomainTests.test_paid_cannot_be_deleted_or_replaced) ... ok
+test_pay_then_ship_persists (test_orders.DomainTests.test_pay_then_ship_persists) ... ok
+test_replace_pending_is_idempotent (test_orders.DomainTests.test_replace_pending_is_idempotent) ... ok
+test_ship_pending_leaves_state_unchanged (test_orders.DomainTests.test_ship_pending_leaves_state_unchanged) ... ok
+test_action_links_by_status (test_orders.HypermediaTests.test_action_links_by_status) ... ok
+test_rejects_blank_customer_and_empty_items (test_orders.ValidationTests.test_rejects_blank_customer_and_empty_items) ... ok
+test_rejects_invoked_status_in_input (test_orders.ValidationTests.test_rejects_invoked_status_in_input) ... ok
+test_rejects_negative_prices_and_noninteger_quantity (test_orders.ValidationTests.test_rejects_negative_prices_and_noninteger_quantity) ... ok
+test_trims_customer_and_sku (test_orders.ValidationTests.test_trims_customer_and_sku) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.446s
+
+OK
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests/integration -v
+test_auth_required_for_every_operation (test_http.LiveApiTests.test_auth_required_for_every_operation) ... ok
+test_bad_authorization_scheme_and_multiple_headers (test_http.LiveApiTests.test_bad_authorization_scheme_and_multiple_headers) ... ok
+test_cancel_removes_transition_links (test_http.LiveApiTests.test_cancel_removes_transition_links) ... ok
+test_concurrent_transitions_have_one_winner (test_http.LiveApiTests.test_concurrent_transitions_have_one_winner) ... ok
+test_contract_bodies_and_errors (test_http.LiveApiTests.test_contract_bodies_and_errors) ... ok
+test_contract_matches_export_and_docs_assets_load (test_http.LiveApiTests.test_contract_matches_export_and_docs_assets_load) ... ok
+test_create_order_body_and_location (test_http.LiveApiTests.test_create_order_body_and_location) ... ok
+test_delete_pending_and_then_missing (test_http.LiveApiTests.test_delete_pending_and_then_missing) ... ok
+test_direct_actions_on_paid_and_terminal_states (test_http.LiveApiTests.test_direct_actions_on_paid_and_terminal_states) ... ok
+test_get_pending_order_and_links (test_http.LiveApiTests.test_get_pending_order_and_links) ... ok
+test_invalid_request_and_malformed_json_return_400 (test_http.LiveApiTests.test_invalid_request_and_malformed_json_return_400) ... ok
+test_invalid_transition_does_not_modify_order (test_http.LiveApiTests.test_invalid_transition_does_not_modify_order) ... ok
+test_list_order_and_collection_links (test_http.LiveApiTests.test_list_order_and_collection_links) ... ok
+test_paid_delete_conflict_keeps_paid_body (test_http.LiveApiTests.test_paid_delete_conflict_keeps_paid_body) ... ok
+test_pay_and_ship_links_change_and_persist (test_http.LiveApiTests.test_pay_and_ship_links_change_and_persist) ... ok
+test_put_requires_full_body_and_replaces_items (test_http.LiveApiTests.test_put_requires_full_body_and_replaces_items) ... ok
+test_put_updates_payload_and_repeat_keeps_state (test_http.LiveApiTests.test_put_updates_payload_and_repeat_keeps_state) ... ok
+test_unknown_order_and_actions_return_404 (test_http.LiveApiTests.test_unknown_order_and_actions_return_404) ... ok
+test_wrong_signature_expired_and_malformed_tokens (test_http.LiveApiTests.test_wrong_signature_expired_and_malformed_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.135s
+
+OK

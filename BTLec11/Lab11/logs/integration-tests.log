@@ -1,0 +1,24 @@
+test_auth_required_for_every_operation (test_http.LiveApiTests.test_auth_required_for_every_operation) ... ok
+test_bad_authorization_scheme_and_multiple_headers (test_http.LiveApiTests.test_bad_authorization_scheme_and_multiple_headers) ... ok
+test_cancel_removes_transition_links (test_http.LiveApiTests.test_cancel_removes_transition_links) ... ok
+test_concurrent_transitions_have_one_winner (test_http.LiveApiTests.test_concurrent_transitions_have_one_winner) ... ok
+test_contract_bodies_and_errors (test_http.LiveApiTests.test_contract_bodies_and_errors) ... ok
+test_contract_matches_export_and_docs_assets_load (test_http.LiveApiTests.test_contract_matches_export_and_docs_assets_load) ... ok
+test_create_order_body_and_location (test_http.LiveApiTests.test_create_order_body_and_location) ... ok
+test_delete_pending_and_then_missing (test_http.LiveApiTests.test_delete_pending_and_then_missing) ... ok
+test_direct_actions_on_paid_and_terminal_states (test_http.LiveApiTests.test_direct_actions_on_paid_and_terminal_states) ... ok
+test_get_pending_order_and_links (test_http.LiveApiTests.test_get_pending_order_and_links) ... ok
+test_invalid_request_and_malformed_json_return_400 (test_http.LiveApiTests.test_invalid_request_and_malformed_json_return_400) ... ok
+test_invalid_transition_does_not_modify_order (test_http.LiveApiTests.test_invalid_transition_does_not_modify_order) ... ok
+test_list_order_and_collection_links (test_http.LiveApiTests.test_list_order_and_collection_links) ... ok
+test_paid_delete_conflict_keeps_paid_body (test_http.LiveApiTests.test_paid_delete_conflict_keeps_paid_body) ... ok
+test_pay_and_ship_links_change_and_persist (test_http.LiveApiTests.test_pay_and_ship_links_change_and_persist) ... ok
+test_put_requires_full_body_and_replaces_items (test_http.LiveApiTests.test_put_requires_full_body_and_replaces_items) ... ok
+test_put_updates_payload_and_repeat_keeps_state (test_http.LiveApiTests.test_put_updates_payload_and_repeat_keeps_state) ... ok
+test_unknown_order_and_actions_return_404 (test_http.LiveApiTests.test_unknown_order_and_actions_return_404) ... ok
+test_wrong_signature_expired_and_malformed_tokens (test_http.LiveApiTests.test_wrong_signature_expired_and_malformed_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 5.442s
+
+OK

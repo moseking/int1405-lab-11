@@ -1,0 +1,25 @@
+2026-12-28T17:52:35+07:00 | Windows-11-10.0.26300-SP0 | Python 3.14.3 | BTLec11\Lab11
+python -B -m unittest discover -s tests/unit -v
+test_expired_token_is_rejected (test_auth.JwtTests.test_expired_token_is_rejected) ... ok
+test_invalid_issuer_and_audience_are_rejected (test_auth.JwtTests.test_invalid_issuer_and_audience_are_rejected) ... ok
+test_malformed_token_is_rejected (test_auth.JwtTests.test_malformed_token_is_rejected) ... ok
+test_missing_expiration_and_blank_subject_are_rejected (test_auth.JwtTests.test_missing_expiration_and_blank_subject_are_rejected) ... ok
+test_short_secret_rejected (test_auth.JwtTests.test_short_secret_rejected) ... ok
+test_valid_token_passes (test_auth.JwtTests.test_valid_token_passes) ... ok
+test_wrong_signature_is_rejected (test_auth.JwtTests.test_wrong_signature_is_rejected) ... ok
+test_cancel_is_terminal_and_can_be_deleted (test_orders.DomainTests.test_cancel_is_terminal_and_can_be_deleted) ... ok
+test_missing_cannot_transition (test_orders.DomainTests.test_missing_cannot_transition) ... ok
+test_paid_cannot_be_deleted_or_replaced (test_orders.DomainTests.test_paid_cannot_be_deleted_or_replaced) ... ok
+test_pay_then_ship_persists (test_orders.DomainTests.test_pay_then_ship_persists) ... ok
+test_replace_pending_is_idempotent (test_orders.DomainTests.test_replace_pending_is_idempotent) ... ok
+test_ship_pending_leaves_state_unchanged (test_orders.DomainTests.test_ship_pending_leaves_state_unchanged) ... ok
+test_action_links_by_status (test_orders.HypermediaTests.test_action_links_by_status) ... ok
+test_rejects_blank_customer_and_empty_items (test_orders.ValidationTests.test_rejects_blank_customer_and_empty_items) ... ok
+test_rejects_invoked_status_in_input (test_orders.ValidationTests.test_rejects_invoked_status_in_input) ... ok
+test_rejects_negative_prices_and_noninteger_quantity (test_orders.ValidationTests.test_rejects_negative_prices_and_noninteger_quantity) ... ok
+test_trims_customer_and_sku (test_orders.ValidationTests.test_trims_customer_and_sku) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.423s
+
+OK
