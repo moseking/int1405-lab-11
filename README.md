@@ -1,6 +1,6 @@
 # INT1405 · Chương 11 — RESTful Order Management & OpenAPI Simulator
 
-[Bài tập lý thuyết](BTLec11/Lect11_BTLyThuyet.docx) · [Mã nguồn](BTLec11/Lab11/) · [Lab Report](BTLec11/reports/Lecture11_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec11/README.md) · [Vết demo](BTLec11/verification/demo.log) · [Ảnh chạy](BTLec11/verification/powershell.png)
+[Bài tập lý thuyết](BTLec11/Lect11_BTLyThuyet.docx) · [Mã nguồn](BTLec11/Lab11/) · [Lab Report](BTLec11/reports/Lecture11_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec11/README.md) · [Vết demo](BTLec11/verification/demo.log) · [Xem 10 ảnh](#minh-chứng-thực-nghiệm)
 
 ## A. Thông tin học phần và sinh viên
 
@@ -56,15 +56,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -B -m tools.demo --logs run
 ~~~
 
-### Chạy demo trên PowerShell
-
-Trong phiên PowerShell ở ảnh dưới, `python` trỏ tới trình thông dịch của môi trường ảo. Các lệnh phía trên dùng đường dẫn đầy đủ tới trình thông dịch này.
-
-![Kiểm tra OpenAPI, JWT và chuyển trạng thái đơn hàng trên PowerShell](BTLec11/verification/powershell.png)
-
-Kiểm tra 401 khi thiếu JWT, chuyển PENDING sang PAID, thay đổi liên kết và trả 409 khi xóa đơn đã trả tiền.
-
-[Giao diện Swagger UI](BTLec11/Lab11/screenshots/swagger-ui.png) · [Kết quả kiểm tra hợp đồng](BTLec11/verification/schema.log)
+[Kết quả kiểm tra hợp đồng](BTLec11/verification/schema.log)
 
 ### Kiểm thử
 
@@ -87,3 +79,53 @@ Bộ kiểm thử có **37/37 ca đạt**. [Kiểm thử đơn vị](BTLec11/ver
 ### Giới hạn
 
 Mô hình kiểm tra xác thực và chuyển trạng thái trên HTTP loopback. Các token hợp lệ có cùng quyền. Thanh toán và giao hàng chỉ thay đổi trạng thái trong SQLite. Chưa tích hợp nhà cung cấp bên ngoài.
+
+### Minh chứng thực nghiệm
+
+Trong ảnh PowerShell, lệnh `python` sử dụng trình thông dịch của môi trường ảo đã cài ở bước trên.
+
+#### Hợp đồng OpenAPI
+
+![Giao diện Swagger UI](BTLec11/Lab11/screenshots/swagger-ui.png)
+
+**Hình 1.** Swagger UI liệt kê các thao tác quản lý đơn hàng và các mô hình dữ liệu của API.
+
+![Kiểm tra hợp đồng và chạy API](BTLec11/verification/powershell.png)
+
+**Hình 2.** Công cụ xác nhận OpenAPI 3.0.3 khớp với dịch vụ trên năm đường dẫn trước khi chạy demo HTTP.
+
+#### Xác thực và vòng đời đơn hàng
+
+![Thiếu Bearer JWT](BTLec11/Lab11/screenshots/jwt-unauthorized.png)
+
+**Hình 3.** GET đơn 102 khi chưa gửi token trả 401 và mã lỗi invalid_token.
+
+![Đọc đơn hàng](BTLec11/Lab11/screenshots/get-order.png)
+
+**Hình 4.** GET đơn 102 trả 200 với trạng thái PENDING và hai hành động pay, cancel.
+
+![Thanh toán và cập nhật liên kết](BTLec11/Lab11/screenshots/hateoas-pay.png)
+
+**Hình 5.** Sau POST pay, đơn 102 chuyển sang PAID. Liên kết ship thay cho pay và cancel.
+
+![Xung đột khi xóa đơn](BTLec11/Lab11/screenshots/delete-conflict.png)
+
+**Hình 6.** DELETE đơn 102 đã thanh toán trả 409. GET lại vẫn nhận trạng thái PAID.
+
+![Tạo đơn mới](BTLec11/Lab11/screenshots/post-order.png)
+
+**Hình 7.** POST tạo đơn 103 trả 201 Created. Trường Location trỏ đến tài nguyên vừa tạo.
+
+#### Nhật ký và kiểm thử
+
+![Đối chiếu mã HTTP](BTLec11/verification/trace.png)
+
+**Hình 8.** Vết chạy tóm tắt phản hồi 401 khi thiếu JWT, 409 khi xóa đơn đã thanh toán và 201 khi tạo đơn mới.
+
+![Nhật ký giao dịch HTTP](BTLec11/Lab11/screenshots/demo-log.png)
+
+**Hình 9.** Nhật ký lưu cả nội dung JSON và các liên kết hành động theo từng trạng thái đơn hàng.
+
+![Kiểm thử dịch vụ đơn hàng](BTLec11/Lab11/screenshots/test-results.png)
+
+**Hình 10.** Cả 18 ca đơn vị và 19 ca tích hợp đều đạt.
