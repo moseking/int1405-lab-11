@@ -1,6 +1,6 @@
 # INT1405 · Chương 11 — RESTful Order Management & OpenAPI Simulator
 
-[Mã nguồn](BTLec11/Lab11/) · [Thuyết minh Word](BTLec11/reports/Lecture11_Thuyet_Minh_Lab.docx) · [Hướng dẫn chi tiết](BTLec11/README.md) · [Vết demo](BTLec11/verification/demo.log) · [Ảnh chạy](BTLec11/verification/powershell.png)
+[Bài tập lý thuyết](BTLec11/Lect11_BTLyThuyet.docx) · [Mã nguồn](BTLec11/Lab11/) · [Lab Report](BTLec11/reports/Lecture11_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec11/README.md) · [Vết demo](BTLec11/verification/demo.log) · [Ảnh chạy](BTLec11/verification/powershell.png)
 
 ## A. Thông tin học phần và sinh viên
 
@@ -56,9 +56,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -B -m tools.demo --logs run
 ~~~
 
-### Ảnh chụp màn hình khi chạy
+### Chạy demo trên PowerShell
 
-![Kết quả chạy chương 11 trên PowerShell](BTLec11/verification/powershell.png)
+Trong phiên PowerShell ở ảnh dưới, `python` trỏ tới trình thông dịch của môi trường ảo. Các lệnh phía trên dùng đường dẫn đầy đủ tới trình thông dịch này.
+
+![Kiểm tra OpenAPI, JWT và chuyển trạng thái đơn hàng trên PowerShell](BTLec11/verification/powershell.png)
 
 Kiểm tra 401 khi thiếu JWT, chuyển PENDING sang PAID, thay đổi liên kết và trả 409 khi xóa đơn đã trả tiền.
 

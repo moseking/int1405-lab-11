@@ -2,7 +2,7 @@
 
 **Midterm · Lab 11**
 
-[Thuyết minh theo rubric](reports/Lecture11_Thuyet_Minh_Lab.docx) · [Vết chạy](verification/demo.log) · [Ảnh log](verification/trace.png)
+[Lab Report theo rubric](reports/Lecture11_Lab_Report.docx) · [Vết chạy](verification/demo.log) · [Ảnh PowerShell](verification/powershell.png)
 
 Xây dựng dịch vụ đơn hàng với tài nguyên HTTP, liên kết thao tác theo trạng thái và xác thực Bearer JWT. Kiểm tra hợp đồng OpenAPI 3.0 với API đang chạy.
 
